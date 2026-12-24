@@ -1,5 +1,9 @@
 {
   "appId": "com.raymobile.crmp",
   "appName": "RayMobile",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://github.io",
+    "cleartext": true
+  }
 }
