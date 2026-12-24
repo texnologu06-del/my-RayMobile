@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GRAND MOBILE WEB v1.0</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; font-family: 'Segoe UI', Roboto, sans-serif; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #0b0d13; color: #fff; }
+  #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+
+  /* Стартовый экран */
+  #login-screen {
+    position: fixed; inset: 0; z-index: 100;
+    background: radial-gradient(circle at center, #1b2234 0%, #090b10 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+  }
+  .logo { font-size: 32px; font-weight: 900; letter-spacing: 2px; margin-bottom: 6px; text-transform: uppercase; }
+  .logo span { color: #ffbe0b; }
+  .subtitle { color: #8d99ae; font-size: 13px; margin-bottom: 24px; }
+  .login-box {
+    width: 100%; max-width: 340px; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .input-group { margin-bottom: 14px; }
+  .input-group label { display: block; font-size: 12px; color: #adb5bd; margin-bottom: 6px; }
+  .input-group input, .input-group select {
+    width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.45); color: #fff; font-size: 15px; outline: none;
+  }
+  .btn-play {
+    width: 100%; padding: 14px; border: none; border-radius: 10px;
+    background: linear-gradient(90deg, #ffbe0b, #fb5607); color: #000;
+    font-weight: 800; font-size: 16px; cursor: pointer; text-transform: uppercase; margin-top: 6px;
+  }
+
+  /* Игровой ХУД */
+  #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: none; }
+  .hud-top-right {
+    position: absolute; top: 14px; right: 14px; text-align: right;
+    background: rgba(10, 12, 18, 0.72); border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 14px; border-radius: 12px;
+  }
+  .server-tag { font-size: 11px; color: #ffbe0b; font-weight: 700; }
+  .nick-tag { font-size: 14px; font-weight: 600; margin: 2px 0; }
+  .money-tag { font-size: 18px; font-weight: 800; color: #38b000; }
+
+  /* Чат */
+  .chat-box {
+    position: absolute; top: 14px; left: 14px; width: 270px; max-width: 55vw;
+    pointer-events: auto;
+  }
+  .chat-messages {
+    height: 95px; overflow-y: auto; background: rgba(10, 12, 18, 0.55);
+    border-radius: 10px; padding: 8px; font-size: 12px; line-height: 1.35;
+    margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .chat-input-row { display: flex; gap: 4px; }
+  .chat-input-row input {
+    flex: 1; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.65); color: #fff; font-size: 12px; outline: none;
+  }
+  .chat-input-row button {
+    padding: 6px 10px; border-radius: 8px; border: none; background: #ffbe0b;
+    color: #000; font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+
+  /* Спидометр */
+  #speedo {
+    position: absolute; bottom: 130px; right: 20px; display: none;
+    background: rgba(10, 12, 18, 0.8); border: 2px solid #ffbe0b;
+    width: 96px; height: 96px; border-radius: 50%;
+    flex-direction: column; align-items: center; justify-content: center;
+  }
+  #speed-val { font-size: 28px; font-weight: 900; line-height: 1; }
+  #speed-unit { font-size: 11px; color: #adb5bd; margin-top: 2px; }
+
+  /* Кнопка входа/выхода из авто */
+  #btn-car-action {
+    position: absolute; bottom: 140px; left: 50%; transform: translateX(-50%);
+    pointer-events: auto; padding: 10px 18px; border-radius: 20px;
+    border: 1px solid #ffbe0b; background: rgba(15, 18, 26, 0.9);
+    color: #ffbe0b; font-weight: 700; font-size: 13px; cursor: pointer; display: none;
+  }
+
+  /* Мобильное управление */
+  #joystick-zone {
+    position: absolute; bottom: 24px; left: 24px; width: 110px; height: 110px;
+    border-radius: 50%; background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.2); pointer-events: auto; touch-action: none;
+  }
+  #joystick-knob {
+    position: absolute; top: 35px; left: 35px; width: 40px; height: 40px;
+    border-radius: 50%; background: rgba(255, 190, 11, 0.85);
+  }
+  .pedals {
+    position: absolute; bottom: 24px; right: 20px; display: flex; gap: 12px; pointer-events: auto;
+  }
+  .ctrl-btn {
+    width: 64px; height: 84px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(15, 18, 26, 0.75); color: #fff; font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; touch-action: none;
+  }
+  .ctrl-btn:active, .ctrl-btn.active { background: #ffbe0b; color: #000; }
+  .ctrl-btn.brake:active, .ctrl-btn.brake.active { background: #e63946; color: #fff; }
+</style>
+</head>
+<body>
+
+<canvas id="game-canvas"></canvas>
+
+<!-- Экран входа -->
+<div id="login-screen">
+  <div class="logo">GRAND <span>MOBILE</span></div>
+  <div class="subtitle">WEB CRMP PROTOTYPE v1.0</div>
+  <div class="login-box">
+    <div class="input-group">
+      <label>Игровой ник (Имя_Фамилия)</label>
+      <input type="text" id="input-nick" value="Alex_Gromov" maxlength="20">
+    </div>
+    <div class="input-group">
+      <label>Выберите сервер</label>
+      <select id="input-server">
+        <option value="SERVER #1 | BLACK">SERVER #1 | BLACK (Онлайн: 842)</option>
+        <option value="SERVER #2 | GOLD">SERVER #2 | GOLD (Онлайн: 615)</option>
+        <option value="SERVER #3 | CHERNIHIV">SERVER #3 | CHERNIHIV (Онлайн: 490)</option>
+      </select>
+    </div>
+    <button class="btn-play" id="btn-start">Войти в игру</button>
+  </div>
+</div>
+
+<!-- Игровой интерфейс -->
+<div id="hud">
+  <div class="chat-box">
+    <div class="chat-messages" id="chat-log"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Написать в RP-чат...">
+      <button id="chat-send">OK</button>
+    </div>
+  </div>
+
+  <div class="hud-top-right">
+    <div class="server-tag" id="hud-server">SERVER #1</div>
+    <div class="nick-tag" id="hud-nick">Player [ID: 1]</div>
+    <div class="money-tag" id="hud-money">15 000 ₽</div>
+  </div>
+
+  <button id="btn-car-action">Сесть в авто</button>
+
+  <div id="speedo">
+    <div id="speed-val">0</div>
+    <div id="speed-unit">КМ/Ч</div>
+  </div>
+
+  <div id="joystick-zone"><div id="joystick-knob"></div></div>
+
+  <div class="pedals">
+    <div class="ctrl-btn brake" id="btn-brake">ТОРМОЗ</div>
+    <div class="ctrl-btn" id="btn-gas">ГАЗ</div>
+  </div>
+</div>
+
+<script src="https://cloudflare.com"></script>
+<script>
+  let scene, camera, renderer;
+  let playerMesh, carMesh;
+  let inCar = false;
+  let playerNick = "Alex_Gromov";
+  let money = 15000;
+
+  // Физика
+  let carSpeed = 0;
+  let carAngle = 0;
+  let playerAngle = 0;
+
+  // Управление
+  const input = { joyX: 0, joyY: 0, gas: false, brake: false };
+  const keys = {};
+
+  function addChat(text, color = "#e9ecef") {
+    const log = document.getElementById("chat-log");
+    const line = document.createElement("div");
+    line.style.color = color;
+    line.textContent = text;
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function init3D() {
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1b263b);
+    scene.fog = new THREE.Fog(0x1b263b, 40, 180);
+
+    camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 300);
+    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("game-canvas"), antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Свет
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.9);
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(0xffeedd, 0.8);
+    dirLight.position.set(50, 100, 50);
+    scene.add(dirLight);
+
+    // Земля и дороги
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(500, 500),
+      new THREE.MeshLambertMaterial({ color: 0x2b2d42 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    // Асфальтовые дороги (крест-накрест)
+    const roadMat = new THREE.MeshLambertMaterial({ color: 0x18191f });
+    const road1 = new THREE.Mesh(new THREE.PlaneGeometry(16, 400), roadMat);
+    road1.rotation.x = -Math.PI / 2;
+    road1.position.y = 0.02;
+    scene.add(road1);
+
+    const road2 = new THREE.Mesh(new THREE.PlaneGeometry(400, 16), roadMat);
+    road2.rotation.x = -Math.PI / 2;
+    road2.position.y = 0.02;
+    scene.add(road2);
+
+    // Разметка
+    const lineMat = new THREE.MeshBasicMaterial({ color: 0xffbe0b });
+    for (let i = -180; i <= 180; i += 12) {
+      if (Math.abs(i) < 10) continue;
+      const m1 = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 5), lineMat);
+      m1.rotation.x = -Math.PI / 2;
+      m1.position.set(0, 0.04, i);
+      scene.add(m1);
+
+      const m2 = new THREE.Mesh(new THREE.PlaneGeometry(5, 0.4), lineMat);
+      m2.rotation.x = -Math.PI / 2;
+      m2.position.set(i, 0.04, 0);
+      scene.add(m2);
+    }
+
+    // Здания города
+    const colors = [0x3d5a80, 0x293241, 0x4a4e69, 0x22223b];
+    for (let x = -120; x <= 120; x += 40) {
+      for (let z = -120; z <= 120; z += 40) {
+        if (Math.abs(x) < 22 || Math.abs(z) < 22) continue;
+        const h = 12 + Math.abs(Math.sin(x * z)) * 28;
+        const b = new THREE.Mesh(
+          new THREE.BoxGeometry(18, h, 18),
+          new THREE.MeshLambertMaterial({ color: colors[Math.abs(x + z) % colors.length] })
+        );
+        b.position.set(x, h / 2, z);
+        scene.add(b);
+      }
+    }
+
+    // Персонаж
+    playerMesh = new THREE.Group();
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(0.7, 1.2, 0.4),
+new THREE.MeshLambertMaterial({ color: 0x3a86ff })
+);
+body.position.y = 0.9;
+const head = new THREE.Mesh(
+new THREE.BoxGeometry(0.45, 0.45, 0.45),
+new THREE.MeshLambertMaterial({ color: 0xffcdb2 })
+);
+head.position.y = 1.75;
+playerMesh.add(body, head);
+playerMesh.position.set(-4, 0, 6);
+scene.add(playerMesh);
+// Машина (седан)
+carMesh = new THREE.Group();
+const chassis = new THREE.Mesh(
+new THREE.BoxGeometry(2.1, 0.75, 4.4),
+new THREE.MeshLambertMaterial({ color: 0x1d3557 })
+);
+chassis.position.y = 0.65;
+const cabin = new THREE.Mesh(
+new THREE.BoxGeometry(1.75, 0.65, 2.2),
+new THREE.MeshLambertMaterial({ color: 0x111111 })
+);
+cabin.position.set(0, 1.3, -0.2);
+carMesh.add(chassis, cabin);
+// Колеса
+const wheelGeo = new THREE.CylinderGeometry(0.4, 0.4, 0.3, 12);
+const wheelMat = new THREE.MeshLambertMaterial({ color: 0x0a0a0a });
+[[-1.05, 1.35], [1.05, 1.35], [-1.05, -1.35], [1.05, -1.35]].forEach(([wx, wz]) => {
+const w = new THREE.Mesh(wheelGeo, wheelMat);
+w.rotation.z = Math.PI / 2;
+w.position.set(wx, 0.4, wz);
+carMesh.add(w);
+});
+carMesh.position.set(3, 0, 6);
+scene.add(carMesh);
+window.addEventListener("resize", () => {
+camera.aspect = window.innerWidth / window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth, window.innerHeight);
+});
+animate();
+}
+function toggleCar() {
+const dist = playerMesh.position.distanceTo(carMesh.position);
+if (!inCar && dist < 4.5) {
+inCar = true;
+playerMesh.visible = false;
+document.getElementById("speedo").style.display = "flex";
+document.getElementById("btn-car-action").textContent = "Выйти из авто";
+document.getElementById("btn-car-action").style.display = "block";
+addChat(* ${playerNick} открыл дверь и сел в автомобиль., "#ffbe0b");
+} else if (inCar) {
+inCar = false;
+carSpeed = 0;
+playerMesh.visible = true;
+playerMesh.position.set(
+carMesh.position.x - Math.cos(carAngle) * 2.5,
+0,
+carMesh.position.z + Math.sin(carAngle) * 2.5
+);
+document.getElementById("speedo").style.display = "none";
+addChat(* ${playerNick} заглушил двигатель и вышел из авто., "#ffbe0b");
+}
+}
+function animate() {
+requestAnimationFrame(animate);
+const gas = input.gas || keys["KeyW"] || keys["ArrowUp"] || keys["KeyC"];
+const brake = input.brake || keys["KeyS"] || keys["ArrowDown"];
+let steer = input.joyX;
+if (keys["KeyA"] || keys["ArrowLeft"]) steer = -1;
+if (keys["KeyD"] || keys["ArrowRight"]) steer = 1;
+if (inCar) {
+if (gas) carSpeed = Math.min(carSpeed + 0.015, 0.95);
+else if (brake) carSpeed = Math.max(carSpeed - 0.025, -0.35);
+else carSpeed *= 0.97;
+if (Math.abs(carSpeed) > 0.01) {
+carAngle -= steer * 0.035 * Math.sign(carSpeed);
+}
+carMesh.rotation.y = carAngle;
+carMesh.position.x += Math.sin(carAngle) * carSpeed;
+carMesh.position.z += Math.cos(carAngle) * carSpeed;
+const kmh = Math.round(Math.abs(carSpeed) * 165);
+document.getElementById("speed-val").textContent = kmh;
+// Камера за машиной
+const camOffset = new THREE.Vector3(0, 4.2, -8.5).applyAxisAngle(new THREE.Vector3(0, 1, 0), carAngle);
+camera.position.lerp(carMesh.position.clone().add(camOffset), 0.15);
+camera.lookAt(carMesh.position.x, carMesh.position.y + 1.2, carMesh.position.z);
+} else {
+// Движение пешком
+let moveForward = -input.joyY;
+if (keys["KeyW"] || keys["ArrowUp"]) moveForward = 1;
+if (keys["KeyS"] || keys["ArrowDown"]) moveForward = -1;
+if (Math.abs(steer) > 0.1) playerAngle -= steer * 0.05;
+playerMesh.rotation.y = playerAngle;
+if (Math.abs(moveForward) > 0.1) {
+playerMesh.position.x += Math.sin(playerAngle) * moveForward * 0.14;
+playerMesh.position.z += Math.cos(playerAngle) * moveForward * 0.14;
+}
+// Проверка дистанции до авто
+const dist = playerMesh.position.distanceTo(carMesh.position);
+const btn = document.getElementById("btn-car-action");
+if (dist < 4.5) {
+btn.textContent = "Сесть в авто";
+btn.style.display = "block";
+} else {
+btn.style.display = "none";
+}
+// Камера за персонажем
+const camOffset = new THREE.Vector3(0, 3.2, -5.5).applyAxisAngle(new THREE.Vector3(0, 1, 0), playerAngle);
+camera.position.lerp(playerMesh.position.clone().add(camOffset), 0.15);
+camera.lookAt(playerMesh.position.x, playerMesh.position.y + 1.3, playerMesh.position.z);
+}
+renderer.render(scene, camera);
+}
+// Старт игры
+document.getElementById("btn-start").onclick = () => {
+const nickVal = document.getElementById("input-nick").value.trim();
+if (nickVal) playerNick = nickVal;
+const srvVal = document.getElementById("input-server").value;
+document.getElementById("hud-nick").textContent = ${playerNick} [ID: 1];
+document.getElementById("hud-server").textContent = srvVal.split(" (")[0];
+document.getElementById("login-screen").style.display = "none";
+document.getElementById("hud").style.display = "block";
+init3D();
+addChat(Добро пожаловать на ${srvVal.split(" (")[0]}, ${playerNick}!, "#38b000");
+addChat("Подсказка: подойди к машине, чтобы сесть за руль (или нажми F на ПК).", "#adb5bd");
+};
+document.getElementById("btn-car-action").onclick = toggleCar;
+// Чат
+function sendChat() {
+const inp = document.getElementById("chat-input");
+const msg = inp.value.trim();
+if (!msg) return;
+addChat(${playerNick}[1]: ${msg});
+inp.value = "";
+}
+document.getElementById("chat-send").onclick = sendChat;
+document.getElementById("chat-input").onkeydown = (e) => { if (e.key === "Enter") sendChat(); };
+// Сенсорный джойстик
+const joyZone = document.getElementById("joystick-zone");
+const joyKnob = document.getElementById("joystick-knob");
+joyZone.addEventListener("touchmove", (e) => {
+e.preventDefault();
+const rect = joyZone.getBoundingClientRect();
+const touch = e.touches[0];
+let dx = touch.clientX - (rect.left + 55);
+let dy = touch.clientY - (rect.top + 55);
+const dist = Math.min(Math.hypot(dx, dy), 35);
+const angle = Math.atan2(dy, dx);
+dx = Math.cos(angle) * dist;
+dy = Math.sin(angle) * dist;
+joyKnob.style.transform = translate(${dx}px, ${dy}px);
+input.joyX = dx / 35;
+input.joyY = dy / 35;
+}, { passive: false });
+joyZone.addEventListener("touchend", () => {
+joyKnob.style.transform = "translate(0px, 0px)";
+input.joyX = 0;
+input.joyY = 0;
+});
+// Педали
+const bindBtn = (id, key) => {
+const el = document.getElementById(id);
+el.addEventListener("touchstart", (e) => { e.preventDefault(); input[key] = true; el.classList.add("active"); });
+el.addEventListener("touchend", () => { input[key] = false; el.classList.remove("active"); });
+el.addEventListener("mousedown", () => { input[key] = true; });
+el.addEventListener("mouseup", () => { input[key] = false; });
+};
+bindBtn("btn-gas", "gas");
+bindBtn("btn-brake", "brake");
+// Клавиатура ПК
+window.addEventListener("keydown", (e) => {
+keys[e.code] = true;
+if (e.code === "KeyF") toggleCar();
+});
+window.addEventListener("keyup", (e) => { keys[e.code] = false; });
