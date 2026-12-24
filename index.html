@@ -167,3 +167,686 @@
       flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);
       background: rgba(0,0,0,0.75); color: #fff; font-size: 12px; outline: none;
     }
+.chat-row button {
+padding: 0 12px; border: none; border-radius: 8px; background: #facc15; color: #000; font-weight: 800; font-size: 12px; cursor: pointer;
+}
+/* Кнопки меню в игре */
+.hud-actions { position: absolute; right: 12px; top: 92px; display: flex; flex-direction: column; gap: 7px; pointer-events: auto; }
+.mini-btn {
+padding: 7px 11px; border-radius: 10px; border: 1px solid #a855f7;
+background: rgba(24, 14, 42, 0.88); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.mini-btn.gold { border-color: #facc15; color: #facc15; }
+#context-btn {
+display: none; position: absolute; bottom: 132px; left: 50%; transform: translateX(-50%);
+pointer-events: auto; padding: 10px 18px; border-radius: 12px; border: 2px solid #facc15;
+background: rgba(18, 12, 30, 0.94); color: #facc15; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+#speedo {
+display: none; position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+background: rgba(16, 10, 28, 0.85); border: 1px solid rgba(250,204,21,0.4);
+padding: 5px 16px; border-radius: 18px; text-align: center;
+}
+#speed-val { font-size: 22px; font-weight: 900; color: #facc15; }
+/* Мобильное управление */
+.ctrl-left { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 12px; pointer-events: auto; }
+.ctrl-right { position: absolute; bottom: 16px; right: 16px; display: flex; gap: 12px; pointer-events: auto; }
+.pad-btn {
+width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.28);
+background: rgba(20, 14, 34, 0.72); color: #fff; font-size: 19px; font-weight: 800;
+display: flex; align-items: center; justify-content: center; touch-action: none;
+}
+.pad-btn:active, .pad-btn.active { background: rgba(250, 204, 21, 0.45); border-color: #facc15; }
+.pedal { width: 62px; height: 76px; border-radius: 14px; font-size: 12px; }
+/* Автосалон */
+.car-shop-item {
+display: flex; justify-content: space-between; align-items: center;
+background: rgba(255,255,255,0.06); padding: 9px 12px; border-radius: 10px; margin-bottom: 7px; text-align: left;
+}
+.color-dots { display: flex; justify-content: center; gap: 10px; margin: 8px 0 12px; }
+.c-dot { width: 25px; height: 25px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; }
+.c-dot.active { border-color: #facc15; transform: scale(1.18); }
+
+
+ID 38521371 📋
+
+ 2 886
++ 90 G
+
+
+x5АКЦИЯ
+
+
+R
+RAYMOBILE
+
+
+Играть
+Магазин
+
+
+RAY MOBILE LAUNCHER v2.1 • CRMP EDITION
+←
+Сервер
+
+
++ 90 G
+
+
+
+ВЫБЕРИТЕ СЕРВЕР:
+
+
+
+←
+Выбор персонажа (#001)
+
+
++ 90 G
+
+
+
+
+←
+Создание персонажа
+
+
+
+
+♂
+♀
+
+
+←
+→
+
+
+Имя персонажа (Для админки: Rizzy_Kross):
+
+
+🔀
+
+Заходя в игру, вы соглашаетесь с Правилами Сервера
+Выбрать
+
+
+
+Место спавна
+Выберите точку появления в мире
+
+🚉 Вокзал (Стандартный спавн)→
+🚘 Автосалон Ray Motors→
+🛡️ Админ-зона (/az)→
+
+Загрузка файлов игры
+Подключение к серверу ресурсов...
+
+0 / 1450 МБ (0%)
+
+АВТОСАЛОН RAY MOTORS
+Выберите цвет кузова перед покупкой:
+
+
+Закрыть
+
+АДМИН-ПАНЕЛЬ (10 УР)
+Команды также работают в чате (/az, /botadm, /sp, /offsp, /jail, /warn, /ban)
+
+🛡️ Телепорт в Админ-зону (/az)
+🤖 Выдать 1 ур. адм боту (/botadm 40102)
+👁️ Следить за игроком ID 101 (/sp 101)
+🚪 Выйти из слежки (/offsp)
+⛓️ Посадить ID 101 в деморган (/jail)
+⚠️ Выдать варн ID 102 (/warn)
+🔨 Забанить ID 102 (/ban)
+💰 Выдать себе +500 000 ₽
+
+Закрыть
+
+OK
+
+#001 | GOLD
+Rizzy_Kross [ID: 1]
+2 500 000 ₽
+ADMIN LVL: 10
+🛡️ АДМИНКА
+🚘 АВТОСАЛОН
+🚪 В МЕНЮ
+ДЕЙСТВИЕ
+0 КМ/Ч
+◀
+▶
+
+
+СТОП
+ГАЗ
+
+const servers = [
+{ id: '#001', name: 'GOLD', online: 894, rec: true },
+{ id: '#002', name: 'BLACK', online: 762, rec: true },
+{ id: '#003', name: 'PURPLE', online: 641, rec: false },
+{ id: '#004', name: 'WHITE', online: 589, rec: false }
+];
+const skinColors = [0x8b5a2b, 0x1e293b, 0x7e22ce, 0xb91c1c, 0x15803d];
+const carPalette = [0x111827, 0xdc2626, 0xfacc15, 0x2563eb, 0xf8fafc];
+let savedChars = JSON.parse(localStorage.getItem('ray_chars_v21') || '[{"nick":"Rizzy_Kross","lvl":15,"money":2500000,"skin":0,"gender":"M","accId":10001,"carColor":1120295,"carSpeed":1.10},null,null]');
+let currentSrv = servers[0];
+let activeSlotIdx = 0;
+let createSkinIdx = 0;
+let createGender = 'M';
+let selectedCarColor = carPalette[0];
+const state = {
+mode: 'launcher',
+inCar: false,
+char: null,
+adminLvl: 0,
+money: 50000,
+spectatingBot: null,
+keys: { up: false, down: false, left: false, right: false },
+carSpeed: 0, carAngle: 0, carMaxSpeed: 0.95,
+playerAngle: 0
+};
+function saveCurrentProgress() {
+if (!state.char) return;
+state.char.money = state.money;
+state.char.carColor = selectedCarColor;
+state.char.carSpeed = state.carMaxSpeed;
+savedChars[activeSlotIdx] = state.char;
+localStorage.setItem('ray_chars_v21', JSON.stringify(savedChars));
+}
+function copyAccId() {
+const txt = document.getElementById('acc-id-text').textContent;
+if (navigator.clipboard) navigator.clipboard.writeText(txt);
+alert('ID аккаунта скопирован: ' + txt);
+}
+function openScreen(id) {
+document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+if (id) document.getElementById(id).classList.add('active');
+if (id === 'screen-servers') renderServers();
+if (id === 'screen-chars') renderCharSlots();
+}
+function renderServers() {
+const box = document.getElementById('servers-list');
+box.innerHTML = '';
+servers.forEach(s => {
+const div = document.createElement('div');
+div.className = 'srv-card' + (s.rec ? ' rec' : '');
+div.innerHTML = <div class="srv-top"><span>${s.id} <span class="ru-tag">RU</span></span><span style="font-size:13px; color:#4ade80;">● ${s.online}/1000</span></div><div style="font-size:12px; color:#cbd5e1; margin-top:4px;">SERVER ${s.name}</div>${s.rec ? '<div class="srv-rec-bar">Рекомендуемый</div>' : ''};
+div.onclick = () => { currentSrv = s; openScreen('screen-chars'); };
+box.appendChild(div);
+});
+}
+function renderCharSlots() {
+document.getElementById('selected-srv-name').textContent = ${currentSrv.id} | ${currentSrv.name};
+const wrap = document.getElementById('char-slots');
+wrap.innerHTML = '';
+savedChars.forEach((c, idx) => {
+const slot = document.createElement('div');
+slot.className = 'char-slot' + (c ? ' filled' : '');
+if (c) {
+const hex = '#' + skinColors[c.skin % skinColors.length].toString(16).padStart(6, '0');
+slot.innerHTML = <div class="char-avatar-preview" style="background:${hex};"><div class="char-head-dot"></div></div><div style="font-weight:800; font-size:14px;">${c.nick}</div><div style="font-size:11px; color:#cbd5e1; margin-top:3px;">Уровень: ${c.lvl}</div><div style="font-size:12px; color:#4ade80; font-weight:800;">$ ${c.money.toLocaleString('ru-RU')}</div>;
+slot.onclick = () => selectCharacterForPlay(idx);
+} else {
+slot.innerHTML = <div style="font-size:13px; font-weight:700; color:#cbd5e1;">СОЗДАТЬ</div><div class="slot-plus">+</div>;
+slot.onclick = () => startCreateChar(idx);
+}
+wrap.appendChild(slot);
+});
+}
+// 3D СЦЕНА THREE.JS
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x161b28);
+scene.fog = new THREE.Fog(0x161b28, 45, 190);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 300);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+const dirLight = new THREE.DirectionalLight(0xfff4d4, 0.85);
+dirLight.position.set(40, 90, 40);
+scene.add(dirLight);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(450, 450), new THREE.MeshLambertMaterial({ color: 0x222c24 }));
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+const roadMat = new THREE.MeshLambertMaterial({ color: 0x1f2026 });
+const r1 = new THREE.Mesh(new THREE.PlaneGeometry(18, 450), roadMat); r1.rotation.x = -Math.PI / 2; r1.position.y = 0.02; scene.add(r1);
+const r2 = new THREE.Mesh(new THREE.PlaneGeometry(450, 18), roadMat); r2.rotation.x = -Math.PI / 2; r2.position.y = 0.03; scene.add(r2);
+const bCols = [0x2e3440, 0x3b4252, 0x434c5e, 0x4c3b4d];
+for (let x = -120; x <= 120; x += 40) {
+for (let z = -120; z <= 120; z += 40) {
+if (Math.abs(x) < 28 || Math.abs(z) < 28) continue;
+const h = 14 + Math.abs((x * z) % 24);
+const b = new THREE.Mesh(new THREE.BoxGeometry(18, h, 18), new THREE.MeshLambertMaterial({ color: bCols[Math.abs(x + z) % bCols.length] }));
+b.position.set(x, h / 2, z);
+scene.add(b);
+}
+}
+// Автосалон
+const salonBuilding = new THREE.Mesh(new THREE.BoxGeometry(16, 8, 14), new THREE.MeshLambertMaterial({ color: 0x7f1d1d }));
+salonBuilding.position.set(24, 4, -24);
+scene.add(salonBuilding);
+const salonMarker = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.2, 24), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+salonMarker.position.set(14, 0.1, -18);
+scene.add(salonMarker);
+// Админ-зона (/az) и GrndBot
+const azPlatform = new THREE.Mesh(new THREE.BoxGeometry(28, 1, 28), new THREE.MeshLambertMaterial({ color: 0x3b0764 }));
+azPlatform.position.set(140, 25, 140);
+scene.add(azPlatform);
+const grndBot = new THREE.Group();
+const botBody = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.2, 0.5), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+botBody.position.y = 1;
+const botHead = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), new THREE.MeshLambertMaterial({ color: 0xa855f7 }));
+botHead.position.y = 1.9;
+grndBot.add(botBody, botHead);
+grndBot.position.set(140, 25.5, 134);
+scene.add(grndBot);
+// Игроки-боты
+const fakePlayers = [
+{ id: 101, accId: 40101, nick: 'Artem_Volkov', mesh: null, pos: new THREE.Vector3(-4, 0, -15) },
+{ id: 102, accId: 40102, nick: 'Dima_Bmw', mesh: null, pos: new THREE.Vector3(5, 0, 18) }
+];
+fakePlayers.forEach(fp => {
+const g = new THREE.Group();
+const m1 = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 0.4), new THREE.MeshLambertMaterial({ color: 0x2563eb })); m1.position.y = 0.95;
+const m2 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), new THREE.MeshLambertMaterial({ color: 0xf1c27d })); m2.position.y = 1.75;
+g.add(m1, m2);
+g.position.copy(fp.pos);
+scene.add(g);
+fp.mesh = g;
+});
+// Персонаж игрока
+const player = new THREE.Group();
+const playerShirtMat = new THREE.MeshLambertMaterial({ color: skinColors[0] });
+const pBody = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 0.4), playerShirtMat); pBody.position.y = 0.95;
+const pHead = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), new THREE.MeshLambertMaterial({ color: 0xf1c27d })); pHead.position.y = 1.75;
+player.add(pBody, pHead);
+scene.add(player);
+// Автомобиль
+const car = new THREE.Group();
+const carBodyMat = new THREE.MeshLambertMaterial({ color: 0x111827 });
+const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 4.5), carBodyMat); chassis.position.y = 0.75;
+const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.8, 2.7), carBodyMat); cabin.position.set(0, 1.55, -0.3);
+const hl1 = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.22, 0.1), new THREE.MeshBasicMaterial({ color: 0xfef08a })); hl1.position.set(-0.7, 0.8, 2.26);
+const hl2 = hl1.clone(); hl2.position.x = 0.7;
+car.add(chassis, cabin, hl1, hl2);
+scene.add(car);
+function startCreateChar(slotIdx) {
+activeSlotIdx = slotIdx;
+createSkinIdx = 0;
+playerShirtMat.color.setHex(skinColors[0]);
+player.visible = true;
+player.position.set(12, 0, -14);
+player.rotation.y = 0.4;
+car.position.set(15.5, 0, -16);
+car.rotation.y = 1.3;
+carBodyMat.color.setHex(0x9ca3af);
+state.mode = 'create';
+openScreen('screen-create');
+}
+function cancelCreate() { state.mode = 'launcher'; openScreen('screen-chars'); }
+function setGender(g) {
+createGender = g;
+document.getElementById('g-male').classList.toggle('active', g === 'M');
+document.getElementById('g-female').classList.toggle('active', g === 'F');
+}
+function changeSkin(dir) {
+createSkinIdx = (createSkinIdx + dir + skinColors.length) % skinColors.length;
+playerShirtMat.color.setHex(skinColors[createSkinIdx]);
+}
+function randomNick() {
+const names = ['Max_Ray', 'Alex_Kross', 'Vlad_Grom', 'Denis_Stark', 'Rizzy_Kross'];
+document.getElementById('create-nick-input').value = names[Math.floor(Math.random() * names.length)];
+}
+function confirmCreateChar() {
+const nick = document.getElementById('create-nick-input').value.trim() || 'Ray_Player';
+const isRizzy = nick.toLowerCase() === 'rizzy_kross';
+savedChars[activeSlotIdx] = {
+nick,
+lvl: isRizzy ? 15 : 1,
+money: isRizzy ? 2500000 : 50000,
+skin: createSkinIdx,
+gender: createGender,
+accId: Math.floor(10000 + Math.random() * 89999),
+carColor: 0x111827,
+carSpeed: 0.95
+};
+localStorage.setItem('ray_chars_v21', JSON.stringify(savedChars));
+selectCharacterForPlay(activeSlotIdx);
+}
+function selectCharacterForPlay(idx) {
+activeSlotIdx = idx;
+state.char = savedChars[idx];
+state.money = state.char.money;
+state.carMaxSpeed = state.char.carSpeed || 0.95;
+selectedCarColor = state.char.carColor || 0x111827;
+state.adminLvl = state.char.nick.toLowerCase() === 'rizzy_kross' ? 10 : 0;
+playerShirtMat.color.setHex(skinColors[state.char.skin % skinColors.length]);
+document.getElementById('spawn-az-opt').style.display = state.adminLvl > 0 ? 'flex' : 'none';
+document.getElementById('spawn-step').style.display = 'block';
+document.getElementById('download-step').style.display = 'none';
+document.getElementById('modal-spawn').classList.add('active');
+}
+function startGameLoading(spawnType) {
+if (localStorage.getItem('ray_cache_ready_v21') === '1') {
+enterWorld(spawnType);
+return;
+}
+document.getElementById('spawn-step').style.display = 'none';
+document.getElementById('download-step').style.display = 'block';
+let mb = 0;
+const total = 1450;
+const stages = ['Загрузка текстур города...', 'Распаковка моделей авто...', 'Загрузка карты и интерьеров...', 'Проверка файлов кэша...'];
+const timer = setInterval(() => {
+mb += 115;
+if (mb >= total) {
+mb = total;
+clearInterval(timer);
+localStorage.setItem('ray_cache_ready_v21', '1');
+setTimeout(() => enterWorld(spawnType), 250);
+}
+const pct = Math.round((mb / total) * 100);
+document.getElementById('dl-bar').style.width = pct + '%';
+document.getElementById('dl-mb').textContent = ${mb} / ${total} МБ (${pct}%);
+document.getElementById('dl-status').textContent = stages[Math.min(Math.floor(pct / 26), 3)];
+}, 120);
+}
+function enterWorld(spawnType) {
+closeModals();
+openScreen(null);
+state.mode = 'game';
+state.inCar = false;
+player.visible = true;
+if (spawnType === 'az') player.position.set(140, 25.5, 144);
+else if (spawnType === 'autosalon') player.position.set(12, 0, -15);
+else player.position.set(-3, 0, 4);
+car.position.set(3, 0, 2);
+car.rotation.y = 0;
+carBodyMat.color.setHex(selectedCarColor);
+document.getElementById('hud').style.display = 'block';
+updateHud();
+addChat(Добро пожаловать на RAY MOBILE (${currentSrv.id} ${currentSrv.name})!, '#facc15');
+if (state.adminLvl > 0) {
+addChat([SYSTEM] Вы автоматически авторизованы как Администратор ${state.adminLvl} уровня!, '#4ade80');
+addChat(Доступно: /az (Админ-зона и GrndBot), /botadm, /sp, /offsp, /jail, /warn, /ban, '#cbd5e1');
+} else {
+addChat(Номер вашего аккаунта: #${state.char.accId}. Для админки попросите /botadm ${state.char.accId}, '#aaa');
+}
+}
+function updateHud() {
+document.getElementById('hud-srv').textContent = ${currentSrv.id} | ${currentSrv.name};
+document.getElementById('hud-nick').textContent = ${state.char.nick} [ID: 1 | Acc: #${state.char.accId}];
+document.getElementById('hud-money').textContent = state.money.toLocaleString('ru-RU') + ' ₽';
+const admBadge = document.getElementById('hud-adm');
+const admBtn = document.getElementById('btn-open-adm');
+if (state.adminLvl > 0) {
+admBadge.style.display = 'block';
+admBadge.textContent = ADMIN LVL: ${state.adminLvl};
+admBtn.style.display = 'block';
+} else {
+admBadge.style.display = 'none';
+admBtn.style.display = 'none';
+}
+}
+function addChat(text, color = '#fff') {
+const log = document.getElementById('chat-log');
+const d = document.createElement('div');
+d.style.color = color;
+d.textContent = text;
+log.appendChild(d);
+log.scrollTop = log.scrollHeight;
+}
+function sendChat() {
+const inp = document.getElementById('chat-input');
+const msg = inp.value.trim();
+if (!msg) return;
+inp.value = '';
+if (msg.startsWith('/')) execCommand(msg);
+else addChat(${state.char.nick}: ${msg});
+}
+function findTarget(query) {
+if (!query) return null;
+const q = query.toLowerCase();
+if (q === '1' || q === state.char.nick.toLowerCase() || q === String(state.char.accId)) {
+return { isSelf: true, id: 1, nick: state.char.nick, accId: state.char.accId };
+}
+const bot = fakePlayers.find(p => String(p.id) === q || p.nick.toLowerCase().includes(q) || String(p.accId) === q);
+return bot ? { isSelf: false, ...bot } : null;
+}
+function execCommand(raw) {
+const parts = raw.trim().split(/\s+/);
+const cmd = parts[0].toLowerCase();
+if (cmd === '/az') {
+if (state.adminLvl < 1) return addChat('[Ошибка] Доступно только администраторам (1+ ур.)!', '#f87171');
+state.inCar = false; player.visible = true;
+document.getElementById('speedo').style.display = 'none';
+player.position.set(140, 25.5, 144);
+addChat('[ADMIN] Вы телепортированы в Админ-зону. Рядом стоит GrndBot.', '#facc15');
+}
+else if (cmd === '/botadm') {
+const targetAcc = parts[1];
+if (!targetAcc) return addChat('Использование: /botadm [номер аккаунта или ID]', '#aaa');
+if (state.adminLvl < 3 && state.char.nick.toLowerCase() !== 'rizzy_kross') {
+return addChat('[Ошибка] Управлять GrndBot может только старшая администрация!', '#f87171');
+}
+addChat([GrndBot]: Проверка номера аккаунта #${targetAcc}..., '#c084fc');
+setTimeout(() => {
+if (targetAcc === String(state.char.accId) || targetAcc === '1') {
+if (state.adminLvl === 0) state.adminLvl = 1;
+updateHud();
+addChat([GrndBot]: Игроку ${state.char.nick} (Acc: #${state.char.accId}) выданы права Администратора 1 уровня!, '#4ade80');
+} else {
+addChat([GrndBot]: Игроку с номером аккаунта #${targetAcc} успешно выданы права Администратора 1 уровня!, '#4ade80');
+}
+}, 450);
+}
+else if (cmd === '/sp') {
+if (state.adminLvl < 1) return addChat('[Ошибка] Нужен 1+ уровень админки!', '#f87171');
+const t = findTarget(parts[1]);
+if (!t || t.isSelf) return addChat('Укажите ID или ник игрока (например: /sp 101 или /sp 102)', '#aaa');
+state.spectatingBot = fakePlayers.find(p => p.id === t.id);
+addChat([ADMIN] Вы начали слежку за ${t.nick}[${t.id}]. Для выхода введите /offsp, '#facc15');
+}
+else if (cmd === '/offsp') {
+if (state.adminLvl < 1) return addChat('[Ошибка] Нужен 1+ уровень админки!', '#f87171');
+state.spectatingBot = null;
+addChat('[ADMIN] Вы вышли из режима слежки.', '#facc15');
+}
+else if (cmd === '/jail') {
+if (state.adminLvl < 2) return addChat('[Ошибка] Команда /jail доступна со 2 уровня админки!', '#f87171');
+const t = findTarget(parts[1]);
+const mins = parts[2] || '30';
+const reason = parts.slice(3).join(' ') || 'Нарушение правил';
+if (!t) return addChat('Использование: /jail [ID/ник] [минуты] [причина]', '#aaa');
+addChat(Администратор ${state.char.nick} посадил игрока ${t.nick} в деморган на ${mins} мин. Причина: ${reason}, '#ef4444');
+}
+else if (cmd === '/warn') {
+if (state.adminLvl < 3) return addChat('[Ошибка] Команда /warn доступна с 3+ уровня админки!', '#f87171');
+const t = findTarget(parts[1]);
+const reason = parts.slice(2).join(' ') || 'Грубое нарушение';
+if (!t) return addChat('Использование: /warn [ID/ник] [причина]', '#aaa');
+addChat(Администратор ${state.char.nick} выдал предупреждение игроку ${t.nick}. Причина: ${reason}, '#ef4444');
+}
+else if (cmd === '/ban') {
+if (state.adminLvl < 3) return addChat('[Ошибка] Команда /ban доступна с 3+ уровня админки!', '#f87171');
+const t = findTarget(parts[1]);
+const days = parts[2] || '15';
+const reason = parts.slice(3).join(' ') || 'До выяснений';
+if (!t) return addChat('Использование: /ban [ID/ник] [дни] [причина]', '#aaa');
+addChat(Администратор ${state.char.nick} заблокировал игрока ${t.nick} на ${days} дн. Причина: ${reason}, '#ef4444');
+}
+else {
+addChat('Неизвестная команда. Доступны: /az, /botadm, /sp, /offsp, /jail, /warn, /ban', '#aaa');
+}
+}
+const salonCatalog = [
+{ name: 'VAZ 2107 Classic', price: 35000, speed: 0.72 },
+{ name: 'Lada Priora Luxe', price: 95000, speed: 0.85 },
+{ name: 'BMW M5 F90', price: 450000, speed: 1.15 },
+{ name: 'Mercedes G63 AMG', price: 850000, speed: 1.10 },
+{ name: 'Lamborghini Huracan', price: 1500000, speed: 1.35 }
+];
+function openSalon() {
+const colWrap = document.getElementById('salon-colors');
+colWrap.innerHTML = '';
+carPalette.forEach(hex => {
+const dot = document.createElement('div');
+dot.className = 'c-dot' + (hex === selectedCarColor ? ' active' : '');
+dot.style.background = '#' + hex.toString(16).padStart(6, '0');
+dot.onclick = () => {
+selectedCarColor = hex;
+openSalon();
+};
+colWrap.appendChild(dot);
+});
+const list = document.getElementById('salon-cars-list');
+list.innerHTML = '';
+salonCatalog.forEach(item => {
+const row = document.createElement('div');
+row.className = 'car-shop-item';
+row.innerHTML = <div><div style="font-weight:800; font-size:14px;">${item.name}</div><div style="font-size:12px; color:#4ade80;">Цена: ${item.price.toLocaleString('ru-RU')} ₽</div></div><button class="btn-gold" style="padding:8px 14px; font-size:12px;">Купить</button>;
+row.querySelector('button').onclick = () => buyCar(item);
+list.appendChild(row);
+});
+document.getElementById('modal-salon').classList.add('active');
+}
+function buyCar(item) {
+if (state.money < item.price) return alert('Недостаточно денег! Выдайте себе деньги через кнопку АДМИНКА.');
+state.money -= item.price;
+state.carMaxSpeed = item.speed;
+carBodyMat.color.setHex(selectedCarColor);
+car.position.set(player.position.x + 3.5, player.position.y, player.position.z);
+saveCurrentProgress();
+updateHud();
+closeModals();
+addChat(`[АВТОСАЛОН] Поздравляем с покупкой ${item.name} за ${item.price.toLocaleString('ru-RU')}
+₽!`, '#4ade80');
+}
+function openAdminPanel() {
+document.getElementById('adm-lvl-title').textContent = state.adminLvl + ' УР';
+document.getElementById('modal-admin').classList.add('active');
+}
+function closeModals() {
+document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+}
+function backToMenu() {
+saveCurrentProgress();
+state.mode = 'launcher';
+state.spectatingBot = null;
+document.getElementById('hud').style.display = 'none';
+openScreen('screen-home');
+}
+function bindPad(id, k) {
+const el = document.getElementById(id);
+const on = e => { e.preventDefault(); state.keys[k] = true; el.classList.add('active'); };
+const off = e => { e.preventDefault(); state.keys[k] = false; el.classList.remove('active'); };
+el.addEventListener('touchstart', on); el.addEventListener('touchend', off);
+el.addEventListener('mousedown', on); el.addEventListener('mouseup', off); el.addEventListener('mouseleave', off);
+}
+bindPad('btn-up', 'up'); bindPad('btn-down', 'down');
+bindPad('btn-left', 'left'); bindPad('btn-right', 'right');
+window.addEventListener('keydown', e => {
+if (document.activeElement.tagName === 'INPUT') {
+if (e.key === 'Enter') sendChat();
+return;
+}
+if (e.code === 'KeyW' || e.code === 'ArrowUp') state.keys.up = true;
+if (e.code === 'KeyS' || e.code === 'ArrowDown') state.keys.down = true;
+if (e.code === 'KeyA' || e.code === 'ArrowLeft') state.keys.left = true;
+if (e.code === 'KeyD' || e.code === 'ArrowRight') state.keys.right = true;
+});
+window.addEventListener('keyup', e => {
+if (e.code === 'KeyW' || e.code === 'ArrowUp') state.keys.up = false;
+if (e.code === 'KeyS' || e.code === 'ArrowDown') state.keys.down = false;
+if (e.code === 'KeyA' || e.code === 'ArrowLeft') state.keys.left = false;
+if (e.code === 'KeyD' || e.code === 'ArrowRight') state.keys.right = false;
+});
+const ctxBtn = document.getElementById('context-btn');
+ctxBtn.onclick = () => {
+if (ctxBtn.dataset.action === 'salon') openSalon();
+else if (ctxBtn.dataset.action === 'bot') {
+addChat('[GrndBot]: Привет! Чтобы выдать игроку 1 ур. админки, введи /botadm [номер_аккаунта]', '#c084fc');
+} else if (ctxBtn.dataset.action === 'car') {
+if (!state.inCar) {
+state.inCar = true; player.visible = false;
+document.getElementById('speedo').style.display = 'block';
+} else {
+state.inCar = false; state.carSpeed = 0; player.visible = true;
+player.position.set(car.position.x - 2.3, car.position.y, car.position.z);
+document.getElementById('speedo').style.display = 'none';
+}
+}
+};
+window.addEventListener('resize', () => {
+camera.aspect = window.innerWidth / window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth, window.innerHeight);
+});
+let t = 0;
+function animate() {
+requestAnimationFrame(animate);
+t += 0.02;
+fakePlayers.forEach((fp, i) => {
+const ang = t * 0.5 + i * 3;
+fp.mesh.position.x = Math.cos(ang) * (12 + i * 6);
+fp.mesh.position.z = Math.sin(ang) * (12 + i * 6);
+fp.mesh.rotation.y = -ang;
+});
+if (state.mode === 'create') {
+camera.position.set(10.5, 2.2, -9.5);
+camera.lookAt(13.2, 1.3, -14.5);
+} else if (state.mode === 'game') {
+if (state.spectatingBot) {
+const bp = state.spectatingBot.mesh.position;
+camera.position.lerp(new THREE.Vector3(bp.x - 4, bp.y + 3, bp.z - 4), 0.15);
+camera.lookAt(bp.x, bp.y + 1.2, bp.z);
+} else if (state.inCar) {
+if (state.keys.up) state.carSpeed = Math.min(state.carSpeed + 0.018, state.carMaxSpeed);
+else if (state.keys.down) state.carSpeed = Math.max(state.carSpeed - 0.028, -0.35);
+else state.carSpeed *= 0.98;
+if (Math.abs(state.carSpeed) > 0.01) {
+const dir = state.carSpeed > 0 ? 1 : -1;
+if (state.keys.left) state.carAngle += 0.036 * dir;
+if (state.keys.right) state.carAngle -= 0.036 * dir;
+}
+car.rotation.y = state.carAngle;
+car.position.x += Math.sin(state.carAngle) * state.carSpeed;
+car.position.z += Math.cos(state.carAngle) * state.carSpeed;
+document.getElementById('speed-val').textContent = Math.round(Math.abs(state.carSpeed) * 190);
+ctxBtn.style.display = 'block';
+ctxBtn.textContent = 'ВЫЙТИ ИЗ АВТО';
+ctxBtn.dataset.action = 'car';
+camera.position.lerp(new THREE.Vector3(car.position.x - Math.sin(state.carAngle) * 9, car.position.y + 4.5, car.position.z - Math.cos(state.carAngle) * 9), 0.14);
+camera.lookAt(car.position.x, car.position.y + 1.2, car.position.z);
+} else {
+if (state.keys.left) state.playerAngle += 0.055;
+if (state.keys.right) state.playerAngle -= 0.055;
+player.rotation.y = state.playerAngle;
+let mv = 0;
+if (state.keys.up) mv = 0.15;
+if (state.keys.down) mv = -0.1;
+player.position.x += Math.sin(state.playerAngle) * mv;
+player.position.z += Math.cos(state.playerAngle) * mv;
+const dCar = player.position.distanceTo(car.position);
+const dSalon = player.position.distanceTo(salonMarker.position);
+const dBot = player.position.distanceTo(grndBot.position);
+if (dBot < 4) {
+ctxBtn.style.display = 'block'; ctxBtn.textContent = 'ПОГОВОРИТЬ С GrndBot'; ctxBtn.dataset.action = 'bot';
+} else if (dSalon < 4.5) {
+ctxBtn.style.display = 'block'; ctxBtn.textContent = 'ОТКРЫТЬ АВТОСАЛОН'; ctxBtn.dataset.action = 'salon';
+} else if (dCar < 4.5) {
+ctxBtn.style.display = 'block'; ctxBtn.textContent = 'СЕСТЬ В АВТО'; ctxBtn.dataset.action = 'car';
+} else {
+ctxBtn.style.display = 'none';
+}
+camera.position.lerp(new THREE.Vector3(player.position.x - Math.sin(state.playerAngle) * 5.5, player.position.y + 3.2, player.position.z - Math.cos(state.playerAngle) * 5.5), 0.16);
+camera.lookAt(player.position.x, player.position.y + 1.3, player.position.z);
+}
+} else {
+camera.position.set(Math.sin(t * 0.2) * 35, 18, Math.cos(t * 0.2) * 35);
+camera.lookAt(0, 2, 0);
+}
+renderer.render(scene, camera);
+}
+animate();
